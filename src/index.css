@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-background bg-radial-gradient-app text-white antialiased selection:bg-fuchsia-500/30 selection:text-white bg-fixed;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/[0.08] backdrop-blur-xl border border-white/20 shadow-2xl shadow-black/20;
+  }
+
+  .glass-pill {
+    @apply bg-white/10 backdrop-blur-xl border border-white/25 rounded-full shadow-lg;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-300 via-primary to-cyan-300;
+  }
+
+  .grid-editor-overlay {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[#0a0a0f]/95;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-primary/30 to-secondary/30 rounded-full border-2 border-[#0a0a0f]/95;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gradient-to-b from-primary/60 to-secondary/60;
+}
